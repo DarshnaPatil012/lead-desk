@@ -21,3 +21,28 @@ Added `test/digest.test.js` to verify that the digest window uses correct IST bo
 ## Verification
 - Regression test: PASS
 - Complete test suite: 5 passed, 0 failed.
+
+
+## Incident 2: Leads Today Counter Resetting on Live Site
+
+### Problem
+The dashboard's Leads Today counter displayed zero after the live server restarted or a new server instance started.
+
+### Investigation
+- Inspected `src/dashboard.jsx` and found that the dashboard fetches statistics from `/api/stats`.
+- Inspected `server/app.js` and found that the counter was stored in a JavaScript variable.
+- The counter was incremented when a lead was created but was not persisted.
+
+### Root Cause
+The application used an in-memory variable (`leadsToday`) to store the daily lead count. Server restarts and new instances reset this variable to zero.
+
+### Fix
+Removed the in-memory counter and updated `/api/stats` to calculate the number of leads directly from the SQLite database.
+The query uses IST day boundaries and counts leads from the `created_at` column.
+
+### Regression Test
+Added `test/stats.test.js` to verify that the API returns the correct count from the database.
+
+### Verification
+- Regression test: PASS
+- Complete test suite: 6 passed, 0 failed.
