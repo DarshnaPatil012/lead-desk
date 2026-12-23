@@ -1,21 +1,29 @@
-# AI Conversation Transcript
+I Assistance Transcript
 
-This file records the AI assistance used during the assignment.
+This file contains links to the original AI conversations used during the Marketing Mojito Lead Desk assignment.
 
-## Incident 1: Daily Digest Timezone Bug
+The conversations document the AI-assisted debugging, implementation, and testing process.
 
-AI assistance was used to:
-- Understand the daily digest implementation.
-- Investigate the IST and UTC timezone mismatch.
-- Identify the timezone-dependent start boundary.
-- Write a regression test in `test/digest.test.js`.
-- Verify the fix by running the test in UTC.
-- Run the complete test suite and confirm all tests pass.
+1. Daily Digest Timezone Fix
 
-**Regression test:** `node --test test/digest.test.js`
+https://chatgpt.com/c/6b2c3a87-b51c-83ee-8d71-813d63030a70
 
-**Full test suite:** `npm.cmd test`
+2. Leads Today Counter Fix
 
-**Result:** 5 tests passed, 0 failed.
+https://chatgpt.com/c/6b2c3a87-b51c-83ee-8d71-813d63030a70
 
-Note: This is a summary of AI assistance, not a verbatim transcript. The actual conversation should be preserved separately using a ChatGPT share link or an unedited transcript.
+3. Leads List Performance Fix
+
+https://chatgpt.com/c/6b2c2c8c-c644-83e8-b080-8daf540f3b6
+
+4. Manager Access Control Fix
+
+https://chatgpt.com/c/6b2c2c8c-c644-83e8-b080-8daf540f3b68
+
+5. Notes Migration Fix
+
+https://chatgpt.com/c/6b2c36a0-2ea0-83ec-b3d5-b8fdd82d446
+
+6. Duplicate Lead Submission Fix
+
+https://chatgpt.com/c/6b2c36a0-2ea0-83ec-b3d5-b8fdd82d446
