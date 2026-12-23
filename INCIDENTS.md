@@ -68,3 +68,29 @@ Added `test/leads-performance.test.js`, which inserts 200 leads with notes and v
 ### Verification
 - Regression test: PASS
 - Complete test suite: 7 passed, 0 failed.
+
+
+
+## Incident 4: Sales Manager Can See Accounts Team Leads
+
+### Problem
+Sales managers could see leads belonging to the Accounts team.
+
+### Investigation
+Inspected the lead access-control logic in `server/lib/access.js`.
+
+### Root Cause
+The `leadScope()` function allowed both admins and managers to access all leads without checking the manager's team.
+
+### Fix
+Updated the access rules:
+- Admins can see all leads.
+- Managers can see leads belonging only to their own team.
+- Members can see assigned or unassigned leads in their own team.
+
+### Regression Test
+Added `test/access.test.js` to verify that a sales manager cannot see Accounts team leads.
+
+### Verification
+- Regression test: PASS
+- Full test suite: Run and verify before submission.
