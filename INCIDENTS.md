@@ -46,3 +46,25 @@ Added `test/stats.test.js` to verify that the API returns the correct count from
 ### Verification
 - Regression test: PASS
 - Complete test suite: 6 passed, 0 failed.
+
+## Incident 3: Slow Leads List with Hundreds of Records
+
+### Problem
+The leads list became slow when the database contained hundreds of leads.
+
+### Investigation
+- Inspected the `/api/leads` endpoint in `server/app.js`.
+- Found that the application fetched leads first, then executed separate database queries for each lead to retrieve its owner name and notes count.
+
+### Root Cause
+The endpoint used an N+1 query pattern, resulting in many unnecessary database queries.
+
+### Fix
+Replaced the repeated queries with a single SQL query using LEFT JOINs and COUNT aggregation to retrieve leads, owner names, and notes counts together.
+
+### Regression Test
+Added `test/leads-performance.test.js`, which inserts 200 leads with notes and verifies the returned data.
+
+### Verification
+- Regression test: PASS
+- Complete test suite: 7 passed, 0 failed.
