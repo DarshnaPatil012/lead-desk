@@ -38,3 +38,41 @@ test('admin can list leads', async () => {
   assert.equal(res.body.length, 1);
   await t.close();
 });
+
+test('duplicate enquiry submission creates only one lead and sends one email', async () => {
+  const t = await startTestServer();
+
+  try {
+    const enquiry = {
+      name: 'Test Person',
+      email: 'test@mail.example',
+      message: 'Hello',
+      submission_id: 'unique-test-123',
+    };
+
+    const first = await t.request('/api/leads', {
+      method: 'POST',
+      body: enquiry,
+    });
+
+    const second = await t.request('/api/leads', {
+      method: 'POST',
+      body: enquiry,
+    });
+
+    assert.equal(first.status, 201);
+    assert.ok([200, 201].includes(second.status));
+
+    assert.equal(
+      t.db.prepare('SELECT COUNT(*) AS n FROM leads').get().n,
+      1,
+    );
+
+    assert.equal(
+      t.db.prepare('SELECT COUNT(*) AS n FROM outbox').get().n,
+      1,
+    );
+  } finally {
+    await t.close();
+  }
+});

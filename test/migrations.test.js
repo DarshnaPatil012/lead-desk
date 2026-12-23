@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  mkdtempSync, mkdirSync, readdirSync, copyFileSync, rmSync,
+  mkdtempSync, mkdirSync, readdirSync, copyFileSync, rmSync, readFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -19,7 +19,12 @@ test('migration copies existing note body into content', () => {
     .filter((file) => file.endsWith('.sql'))
     .sort();
 
-  const latestMigration = files.at(-1);
+  const notesMigration = files.find((file) =>
+  readFileSync(join(migrationsDir, file), 'utf8')
+    .includes('ALTER TABLE notes ADD COLUMN content')
+);
+
+assert.ok(notesMigration, 'Notes content migration should exist');
   const tempDir = mkdtempSync(join(tmpdir(), 'lead-desk-test-'));
   const db = openDb();
 
@@ -37,9 +42,9 @@ test('migration copies existing note body into content', () => {
       .run('Original customer note');
 
     copyFileSync(
-      join(migrationsDir, latestMigration),
-      join(tempDir, latestMigration),
-    );
+  join(migrationsDir, notesMigration),
+  join(tempDir, notesMigration),
+);
 
     migrate(db, tempDir);
 
