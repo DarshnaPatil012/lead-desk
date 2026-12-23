@@ -94,3 +94,27 @@ Added `test/access.test.js` to verify that a sales manager cannot see Accounts t
 ### Verification
 - Regression test: PASS
 - Full test suite: Run and verify before submission.
+
+
+
+## Incident 5: Existing Notes Appeared Empty After Migration
+
+### Problem
+Existing notes appeared empty after the latest database migration.
+
+### Investigation
+Inspected the database migration that added the new `content` column to the notes table.
+
+### Root Cause
+The migration used `WHERE content IS NOT NULL`, which skipped existing notes because the newly added column initially contained NULL values.
+
+### Fix
+Changed the migration condition to:
+UPDATE notes SET content = body WHERE content IS NULL;
+
+### Regression Test
+Added `test/migrations.test.js` to verify that existing note content is copied correctly.
+
+### Verification
+- Regression test: PASS
+- Full test suite: Pending verification.
